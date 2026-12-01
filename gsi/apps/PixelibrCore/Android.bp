@@ -1,0 +1,14 @@
+// PixelibrCore en el arbol: se compila con Soong y se firma con la clave de
+// plataforma de la GSI (sin depender de APK precompilados).
+android_app {
+    name: "PixelibrCore",
+    srcs: ["src/**/*.java"],
+    sdk_version: "current",
+    min_sdk_version: "30",
+    target_sdk_version: "37",
+    certificate: "platform",
+    privileged: false,
+    optimize: {
+        enabled: false,
+    },
+}
