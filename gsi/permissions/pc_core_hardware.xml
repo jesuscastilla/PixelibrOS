@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- PixelibrOS: declara la feature PC para que la rama `pc` de frameworks/base
+     trate la tablet como escritorio (DesktopState.isPcDevice, FEATURE_PC). -->
+<permissions>
+    <feature name="android.hardware.type.pc" />
+</permissions>

@@ -1,3 +1,10 @@
 /sources/
 PixelibrOS.code-workspace
 CONTEXT.md
+
+# PixelibrOS GSI
+gsi/keys/
+gsi/downloads/
+gsi/out/
+*.log
+build-gsi.log

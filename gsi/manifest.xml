@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PixelibrOS local manifest para LineageOS 24 (Android 17).
+     Copiar a .repo/local_manifests/pixelibr.xml ANTES de `repo sync`. -->
+<manifest>
+
+  <!-- Escritorio de LineageOS para PCs: ramas `pc` de framework, launcher y
+       ajustes, además de los relojes y la pantalla de login. -->
+  <remove-project name="LineageOS/android_frameworks_base" />
+  <project path="frameworks/base" name="mateusseiboth/android_frameworks_base" revision="pc" />
+
+  <remove-project name="LineageOS/android_packages_apps_Launcher3" />
+  <project path="packages/apps/Launcher3" name="mateusseiboth/android_packages_apps_Launcher3" revision="pc" />
+
+  <remove-project name="LineageOS/android_packages_apps_Settings" />
+  <project path="packages/apps/Settings" name="mateusseiboth/android_packages_apps_Settings" revision="pc" />
+
+  <project path="packages/apps/PcClocks" name="mateusseiboth/android_packages_apps_PcClocks" revision="lineage-24.0" />
+  <project path="packages/apps/PcLogin" name="mateusseiboth/android_packages_apps_PcLogin" revision="lineage-24.0" />
+
+  <!-- Overlays, flags cp2a y permisos del escritorio (fork de android_vendor_pc_ui). -->
+  <project path="vendor/pc/ui" name="jesuscastilla/android_vendor_pc_ui" revision="lineage-24.0" />
+
+  <!-- Producto PixelibrOS y apps (este repositorio). -->
+  <project path="vendor/pixelibr" name="jesuscastilla/PixelibrOS" revision="master" />
+
+</manifest>
