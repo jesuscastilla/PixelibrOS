@@ -42,7 +42,21 @@
 - El paquete `pixelibr_gsi_gms.zip` solo puede usarse en dispositivos propios
   (licencia GMS+GSI); no redistribuir.
 
+## Build de la GSI (vía LineageOS 24)
+1. Esperar a que el `repo sync` termine (log `/mnt/aosp/sync.log`, buscar `SYNC_EXIT=`).
+2. Si el VM de WSL se reinició: `wsl --mount --vhd F:\wsl\aosp.vhdx --bare` y
+   `wsl -u root -d Ubuntu -- bash /mnt/f/wsl/setup-tree.sh` (re-monta el disco).
+3. Copiar los archivos del producto y verificar proyectos:
+   `wsl -u root -d Ubuntu -- bash -c "sed -i 's/\r$//' /mnt/g/PixelibrOS/gsi/tools/setup_tree.sh && cd /mnt/aosp && bash vendor/pixelibr/gsi/tools/setup_tree.sh"`
+4. Build: `cd /mnt/aosp && source build/envsetup.sh && lunch pixelibr_gsi-cp2a-userdebug && make -j8 systemimage productimage system_extimage`
+   (o `bash vendor/pixelibr/gsi/tools/build_gsi.sh`).
+5. Firmar y empaquetar: `bash vendor/pixelibr/gsi/tools/sign_dsu.sh` (requiere
+   `external/avb` y la clave en `gsi/keys/`).
+6. Primera vez: esperar fallos por desajustes del branch `pc` con el resto del
+   árbol y arreglar de uno en uno (builds incrementales de 10–30 min).
+
 ## Estado
+
 - [x] GSI oficial de Google descargada (2,0 GiB, `gsi_gms_arm64-DP11.261030.003`)
 - [x] Overlays `PcDesktop*` compilados y firmados (aapt2 37, `gsi/downloads/overlays/`)
 - [x] Entorno WSL2: paquetes de build + disco `/mnt/aosp` (177 G) + `avbtool`
