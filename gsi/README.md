@@ -30,8 +30,10 @@ código del escritorio tipo Googlebook.
 
 | Paso | Estado |
 |---|---|
-| Entorno WSL2 + discos | en curso |
-| GSI oficial de Google localizada | en curso |
-| Sync LineageOS 24 + branches `pc` | pendiente |
-| Build `pixelibr_gsi` | pendiente |
-| Firma + DSU | pendiente |
+| Entorno WSL2 + disco `/mnt/aosp` (177 G) + `avbtool` | ✅ |
+| GSI oficial de Google (mismo build DP11.261030.003) | ✅ descargada |
+| Overlays `PcDesktop*` (aapt2 + apksigner) | ✅ compilados |
+| Repack de la GSI de Google (vía A) | ✅ `F:\pixelibr\downloads\pixelibr_gsi_gms.zip` verificado (AVB) |
+| Sync LineageOS 24 + branches `pc` | ✅ (con re-sync por corrupción de clang) |
+| Build `pixelibr_gsi` | 🔄 en curso |
+| Firma + DSU (requiere desbloquear) | ⏸ pendiente de decisión |

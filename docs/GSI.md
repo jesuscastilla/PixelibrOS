@@ -55,14 +55,32 @@
 6. Primera vez: esperar fallos por desajustes del branch `pc` con el resto del
    árbol y arreglar de uno en uno (builds incrementales de 10–30 min).
 
+## Notas del build (problemas encontrados)
+- `--groups=default` en `repo init` deja fuera proyectos de grupos como `pdk`;
+  el primer sync además murió a medias (~560 de 1245 proyectos en checkout) y
+  dejó **objetos git corruptos (archivos de 0 bytes)** en
+  `prebuilts/clang/host/linux-x86` (el plugin `soong/` y modelos MLGO).
+  - Fix: `repo sync -c -j8 --force-sync` hasta `finished successfully`; para el
+    proyecto corrupto: borrar `.repo/projects/<p>.git`,
+    `.repo/project-objects/platform/<p>.git` y el árbol, y re-sync.
+  - Síntoma si vuelve a pasar: `soong bootstrap failed` con
+    `unrecognized module type "llvm_prebuilt_library_static"` (el
+    `bootstrap_go_package` del clang está vacío).
+- El ext4 de la GSI de Google trae `shared_blocks` (RO_COMPAT 0x4000): el
+  kernel de WSL2 no lo monta en escritura. `debugfs -w -R "feature
+  -shared_blocks" <img>` lo quita (no se usa en la imagen).
+- `avbtool add_hashtree_footer` necesita `--do_not_generate_fec` (falta el
+  binario `fec`) y `--hash_algorithm sha256`; la pubkey para `verify_image`
+  se genera con `openssl rsa -pubout` (el `.pub` de avbtool es formato binario).
+
 ## Estado
+
 
 - [x] GSI oficial de Google descargada (2,0 GiB, `gsi_gms_arm64-DP11.261030.003`)
 - [x] Overlays `PcDesktop*` compilados y firmados (aapt2 37, `gsi/downloads/overlays/`)
 - [x] Entorno WSL2: paquetes de build + disco `/mnt/aosp` (177 G) + `avbtool`
-- [~] Sync LineageOS 24 + manifest local (en curso, log `/mnt/aosp/sync.log`)
-- [~] Repack de la GSI de Google (overlays + permisos + firma AVB propia) — en curso
-- [ ] Build baseline `aosp_arm64`
+- [x] **Repack de la GSI de Google terminado y verificado**: `F:\pixelibr\downloads\pixelibr_gsi_gms.zip` (2,05 GiB; 6 overlays + permisos; firma AVB SHA256_RSA4096 verificada). Nota: se quitó `shared_blocks` del ext4 (kernel WSL2) y se firmó sin FEC.
+- [~] Sync LineageOS 24 (resume; quedaban ~685 proyectos por checkout)
 - [ ] Build `pixelibr_gsi` (pc + pc_ui + PixelibrCore)
 - [ ] Firma + DSU + arranque en tangorpro (requiere desbloquear)
 - [ ] Validación (escritorio, taskbar, hardware)
